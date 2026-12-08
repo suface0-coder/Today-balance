@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# 네이버(Yeti)·구글 검색 로봇 허용
+User-agent: Yeti
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+Sitemap: https://suface0-coder.github.io/Today-balance/sitemap.xml
