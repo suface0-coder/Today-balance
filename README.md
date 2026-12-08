@@ -25,11 +25,12 @@
 
 ### 1) 매일 자동 (권장)
 ```bash
-python3 scripts/daily_update.py            # 내일 날짜로 5문제 추가 + 빌드 + 커밋 + 푸시
+python3 scripts/daily_update.py            # 오늘·내일 세트 보장 + 빌드 + 커밋 + 푸시
 python3 scripts/daily_update.py --dry-run  # 미리보기만
 ```
-`question-bank.json` 에서 아직 안 쓴 문제를 꺼내 쓰고, 같은 날짜 세트가 이미 있으면 아무 것도 하지 않습니다.
-예비 문제가 5개 미만이면 종료 코드 2로 멈추니, 그때 `question-bank.json` 에 문제를 채워 주세요.
+`question-bank.json` 에서 아직 안 쓴 문제를 꺼내 씁니다. 오늘(한국 시간) 세트가 없으면 먼저 오늘 것을 만들고,
+내일 세트도 미리 채워 하루치 버퍼를 유지합니다. 이미 있는 날짜는 건드리지 않아 하루에 여러 번 실행해도 안전합니다.
+예비 문제가 모자라면 아무 것도 쓰지 않고 종료 코드 2로 멈추니, 그때 `question-bank.json` 에 문제를 채워 주세요.
 
 ### 2) 수동으로 문제 넣기
 `questions.json` 의 `sets` 배열에 아래 형식으로 추가한 뒤 빌드합니다.
