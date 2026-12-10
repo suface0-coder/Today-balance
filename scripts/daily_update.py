@@ -88,8 +88,15 @@ if not needed:
     print(f"[skip] {', '.join(targets)} 세트가 이미 있습니다. 추가할 것이 없습니다.")
     sys.exit(0)
 
-used = {q["id"] for s in sets for q in s["questions"]}
-pool = [q for q in bank.get("questions", []) if q["id"] not in used]
+# 이미 쓴 문제는 bankId(원래 id) 또는 질문 문장으로 판별합니다.
+# 예전 세트는 bankId가 없으므로 문장 비교가 확실합니다.
+used_ids = {q.get("bankId") or q["id"] for s in sets for q in s["questions"]}
+used_texts = {q["q"].strip() for s in sets for q in s["questions"]}
+pool = [
+    q
+    for q in bank.get("questions", [])
+    if q["id"] not in used_ids and q["q"].strip() not in used_texts
+]
 need_count = COUNT * len(needed)
 
 if len(pool) < need_count:
@@ -106,6 +113,7 @@ for date in needed:
     picked = [dict(q) for q in pool[cursor : cursor + COUNT]]
     cursor += COUNT
     for i, q in enumerate(picked, 1):
+        q["bankId"] = q["id"]
         q["id"] = f"{date}-{i}"
     weekday = datetime.strptime(date, "%Y-%m-%d").weekday()
     theme = THEMES.get(weekday, "오늘의 밸런스")

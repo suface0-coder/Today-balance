@@ -197,8 +197,15 @@ def main():
     today = kst_today()
     todays = next((s for s in sets if s["date"] <= today), sets[0])
     archive = [s for s in sets if s["date"] < todays["date"]]
-    used = {q["id"] for s in sets for q in s["questions"]}
-    bank_left = len([q for q in bank.get("questions", []) if q["id"] not in used])
+    used_ids = {q.get("bankId") or q["id"] for s in sets for q in s["questions"]}
+    used_texts = {q["q"].strip() for s in sets for q in s["questions"]}
+    bank_left = len(
+        [
+            q
+            for q in bank.get("questions", [])
+            if q["id"] not in used_ids and q["q"].strip() not in used_texts
+        ]
+    )
 
     index_html = render(template, base, site, todays, base, True, archive)
     day_pages = [
